@@ -31,13 +31,13 @@ axiosInstance.interceptors.response.use(
         return response;
     },
     (error) => {
-        if (error.response.status === 401) {
-            //redirect to login page 
+        const status = error?.response?.status;
+        if (status === 401) {
             window.location.href = '/login';
-        } else if (error.response.status === 500) {
+        } else if (status === 500) {
             toast.error('Internal server error please try again later');
-        } else if (error.code === 'ECONNABORATED'){
-            console.error('Request Timed Out');
+        } else if (error.code === 'ECONNABORATED' || error.message?.includes('Network Error')){
+            console.error('Request Timed Out or Network Error');
         }
         return Promise.reject(error);
     }

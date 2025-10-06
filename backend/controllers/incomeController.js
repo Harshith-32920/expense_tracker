@@ -38,7 +38,7 @@ const getAllIncome = async (req, res) => {
   try {
     const income = await Income.find({ userId }).sort({ date: -1 });
     if (income.length === 0) {
-      return res.status(404).json({ message: "No income sources found" });
+      return res.status(200).json({ message: "No income sources found", income: [] });
     }
     res
       .status(200)

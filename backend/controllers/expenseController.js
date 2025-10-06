@@ -39,7 +39,7 @@ const getAllExpense = async (req, res) => {
   try {
     const expenses = await Expense.find({ userId }).sort({ date: -1 });
     if (expenses.length === 0) {
-      return res.status(404).json({ message: "No Expense categories found" });
+      return res.status(200).json({ message: "No Expense categories found", Expense: [] });
     }
     console.log("✅ Fetched all expenses:", expenses.length);
     res
